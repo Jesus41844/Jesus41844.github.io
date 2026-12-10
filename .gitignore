@@ -22,3 +22,6 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# capturas de trabajo para el portafolio (solo locales)
+Capture_Webs/
