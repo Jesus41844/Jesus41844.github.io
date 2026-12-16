@@ -13,9 +13,12 @@ export const projectColor: Record<string, string> = {
   mermelab: 'moss',
   'registro-qr': 'plum',
   'verificador-hackathon': 'teal',
+  vision: 'rust',
+  'ideashare-key': 'indigo',
+  'apps-ipad': 'olive',
 } as const;
 
-export type ColorName = 'azur' | 'amber' | 'crimson' | 'moss' | 'plum' | 'teal';
+export type ColorName = 'azur' | 'amber' | 'crimson' | 'moss' | 'plum' | 'teal' | 'rust' | 'indigo' | 'olive';
 
 /** Etiqueta corta para la leyenda de la rejilla. */
 export const colorLabel: Record<ColorName, string> = {
@@ -25,4 +28,7 @@ export const colorLabel: Record<ColorName, string> = {
   moss: 'Mermela',
   plum: 'QR',
   teal: 'Verificador',
+  rust: 'Vision',
+  indigo: 'IdeaShare',
+  olive: 'iPad',
 };

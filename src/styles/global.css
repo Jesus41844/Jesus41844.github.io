@@ -24,6 +24,9 @@
   --moss: #35704f;
   --plum: #74468c;
   --teal: #17716d;
+  --rust: #a24d1c;
+  --indigo: #4a4fa3;
+  --olive: #646414;
 
   /* Curva propia para lo que el usuario pulsa. Las de CSS por defecto se
      sienten debiles: el ease-out arranca rapido, que es justo lo que se ve. */
@@ -53,6 +56,9 @@
     --moss: #6cb392;
     --plum: #c39bd6;
     --teal: #55b6ae;
+    --rust: #e08a5c;
+    --indigo: #9ea3e8;
+    --olive: #bcbb5c;
   }
 }
 
@@ -366,6 +372,15 @@ a {
 .blk--teal {
   --blk-color: var(--teal);
 }
+.blk--rust {
+  --blk-color: var(--rust);
+}
+.blk--indigo {
+  --blk-color: var(--indigo);
+}
+.blk--olive {
+  --blk-color: var(--olive);
+}
 
 /* Al pasar por un proyecto abajo, sus bloques se levantan aqui arriba. */
 .blk.is-lit {
@@ -461,6 +476,15 @@ a {
 }
 .swatch--teal {
   background: var(--teal);
+}
+.swatch--rust {
+  background: var(--rust);
+}
+.swatch--indigo {
+  background: var(--indigo);
+}
+.swatch--olive {
+  background: var(--olive);
 }
 
 .week-caption {
@@ -586,6 +610,15 @@ a {
 }
 .project[data-project="teal"] {
   --proj-color: var(--teal);
+}
+.project[data-project="rust"] {
+  --proj-color: var(--rust);
+}
+.project[data-project="indigo"] {
+  --proj-color: var(--indigo);
+}
+.project[data-project="olive"] {
+  --proj-color: var(--olive);
 }
 
 .project-title {
