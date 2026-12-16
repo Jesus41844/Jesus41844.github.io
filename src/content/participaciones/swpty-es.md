@@ -13,5 +13,5 @@ kind: Startup weekend
 caption: Presentando la idea de negocio
 body: >-
   Planteamos con el equipo la base de un servicio que distribuye cursos de
-  robótica para niños. Salimos de nuestra zona de comfort: no era nuestro rubro.
+  robótica para niños. Salimos de nuestra zona de confort: no era nuestro rubro.
 ---

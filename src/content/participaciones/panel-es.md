@@ -13,6 +13,6 @@ kind: Panel · CONTECS 2026
 caption: En el panel junto a los demás presidentes
 body: >-
   Estuve en el panel de apertura del CONTECS 2026 junto a los presidentes de
-  las demás agrupaciones. Se habló de cómo se carries las materias y de cómo se
+  las demás agrupaciones. Se habló de cómo se llevan las materias y de cómo se
   sobrellevan las responsabilidades de estar al frente de una.
 ---
