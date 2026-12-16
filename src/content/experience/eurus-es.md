@@ -5,7 +5,7 @@ track: organizaciones
 order: 2
 role: Vicepresidente
 org: Agrupación Estudiantil EURUS
-period: ene. 2026 – actualidad
+period: ene. 2026 – dic. 2026
 body: >-
   Agrupación estudiantil de la Facultad de Ingeniería en Sistemas
   Computacionales, que impulsa el desarrollo integral de sus estudiantes y los

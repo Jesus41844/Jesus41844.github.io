@@ -5,7 +5,7 @@ track: organizaciones
 order: 2
 role: Vice President
 org: EURUS Student Organization
-period: Jan 2026 – present
+period: Jan 2026 – Dec 2026
 body: >-
   Student organization in the Faculty of Computer Systems Engineering, focused
   on the overall development of its students and encouraging them to build their
