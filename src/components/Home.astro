@@ -1,0 +1,120 @@
+---
+import { getCollection } from 'astro:content';
+import Sidebar from './Sidebar.astro';
+import ProjectCard from './ProjectCard.astro';
+import ProjectRow from './ProjectRow.astro';
+import Row from './Row.astro';
+import Gallery from './Gallery.astro';
+import About from './About.astro';
+import { copy, links, type Locale } from '../lib/i18n';
+import { projectColor, type ColorName } from '../lib/palette';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = copy[locale];
+
+const mine = ({ data }: { data: { locale: string } }) => data.locale === locale;
+const byOrder = <T extends { data: { order: number } }>(xs: T[]) =>
+  xs.sort((a, b) => a.data.order - b.data.order);
+
+const projects = byOrder(await getCollection('projects', mine)).map((p) => p.data);
+const featured = projects.filter((p) => p.featured);
+const others = projects.filter((p) => !p.featured);
+
+const roles = byOrder(await getCollection('experience', mine));
+const orgs = roles.filter((r) => r.data.track === 'organizaciones');
+const work = roles.filter((r) => r.data.track === 'laboral');
+const parts = byOrder(await getCollection('participaciones', mine));
+const certs = byOrder(await getCollection('certificaciones', mine)).map((c) => c.data);
+const about = (await getCollection('about', mine))[0]?.data;
+
+/** El cuerpo markdown de cada entrada se muestra como párrafos, no como un bloque. */
+const paras = (s?: string) => s?.trim().split(/\n{2,}/) ?? [];
+
+const nav = [
+  { id: 'proyectos', label: t.navProjects },
+  { id: 'agrupaciones', label: t.navOrg },
+  { id: 'laboral', label: t.navWork },
+  { id: 'participaciones', label: t.navPart },
+  { id: 'certificaciones', label: t.navCert },
+  { id: 'contacto', label: t.navContact },
+];
+const color = (id: string) => projectColor[id] as ColorName;
+---
+
+<div class="wrap">
+  <Sidebar locale={locale} nav={nav} />
+
+  <main id="main">
+    <section id="proyectos" class="sec sec--lead">
+      <div class="lead-head">
+        <h2 class="h-lg">{t.projectsLabel}</h2>
+        <p class="lead-intro">{t.projectsIntro}</p>
+      </div>
+      <div class="cards">
+        {featured.map((p) => <ProjectCard p={p} color={color(p.id)} locale={locale} />)}
+      </div>
+    </section>
+
+    <section class="sec">
+      <h2>{t.otherLabel}</h2>
+      <div>{others.map((p) => <ProjectRow p={p} color={color(p.id)} locale={locale} />)}</div>
+    </section>
+
+    {
+      [
+        { id: 'agrupaciones', label: t.orgLabel, items: orgs },
+        { id: 'laboral', label: t.workLabel, items: work },
+      ].map((s) => (
+        <section id={s.id} class="sec">
+          <h2>{s.label}</h2>
+          <div>
+            {s.items.map(({ data: r, body }) => (
+              <Row period={r.period} title={r.role} sub={r.org}>
+                {(r.kind || r.place) && <span class="mono">{[r.kind, r.place].filter(Boolean).join(' · ')}</span>}
+                <p>{r.body}</p>
+                {paras(body).map((para) => <p>{para}</p>)}
+                {r.images && <Gallery images={r.images} label={r.org} fallback={r.role} />}
+              </Row>
+            ))}
+          </div>
+        </section>
+      ))
+    }
+
+    <section id="participaciones" class="sec">
+      <h2>{t.partLabel}</h2>
+      <div>
+        {parts.map(({ data: p, body }) => (
+          <Row period={p.period} title={p.org} sub={[p.role, p.kind].filter(Boolean).join(' · ')}>
+            <p>{p.body}</p>
+            {paras(body).map((para) => <p>{para}</p>)}
+            {p.images && <Gallery images={p.images} label={p.org} fallback={p.role} caption={p.caption} />}
+          </Row>
+        ))}
+      </div>
+    </section>
+
+    <section id="certificaciones" class="sec">
+      <h2>{t.certLabel}</h2>
+      <div>
+        {certs.map((c) => (
+          <Row period={c.date} title={c.name} sub={c.issuer}>
+            <span class="mono">{[c.kind, c.hours, c.credential].filter(Boolean).join(' · ')}</span>
+          </Row>
+        ))}
+      </div>
+    </section>
+
+    {about && <About lead={about.lead} body={about.body} label={t.aboutLabel} />}
+
+    <section id="contacto" class="sec contact">
+      <h2 class="h-lg">{t.contactLabel}</h2>
+      <p class="contact-body">{t.contactBody}</p>
+      <a class="contact-mail" href={`mailto:${links.email}`}>{links.email}</a>
+    </section>
+  </main>
+</div>

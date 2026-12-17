@@ -2,6 +2,7 @@
 id: horarios-greb
 locale: en
 order: 2
+featured: true
 title: Schedules
 tagline: When is everyone free?
 problem: >-

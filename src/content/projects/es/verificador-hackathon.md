@@ -2,6 +2,7 @@
 id: verificador-hackathon
 locale: es
 order: 6
+featured: true
 title: Verificador del Hackathon
 tagline: Un agente que vigila que se sigan las reglas.
 problem: >-

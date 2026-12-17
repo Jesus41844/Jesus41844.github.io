@@ -1,0 +1,48 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Plus from './Plus.astro';
+import { copy, type Locale } from '../lib/i18n';
+import type { ColorName } from '../lib/palette';
+
+interface Props {
+  p: CollectionEntry<'projects'>['data'];
+  color: ColorName;
+  locale: Locale;
+}
+
+const { p, color, locale } = Astro.props;
+const t = copy[locale];
+---
+
+<details style={`--c:var(--${color})`}>
+  <summary class="prow">
+    <span class="pdot"></span>
+    <span class="ptitle">{p.title}</span>
+    <span class="pspan ptag">{p.tagline}</span>
+    <span class="pspan pstatus">{p.status}<Plus /></span>
+  </summary>
+  <div class="dbody">
+    <p class="dproblem">{p.problem}</p>
+    {
+      p.image && (
+        <figure class="shot shot--row">
+          <img src={p.image} alt={`${p.title}: ${p.imageCaption ?? t.shotCaption}`} loading="lazy" decoding="async" style={`object-fit:${p.imageFit ?? 'cover'}`} />
+          <figcaption>{p.imageCaption ?? t.shotCaption}</figcaption>
+        </figure>
+      )
+    }
+    <ul class="points">{p.highlights.map((h) => <li>{h}</li>)}</ul>
+    <span class="mono">{p.stack.join(' · ')}</span>
+    <div class="plinks">
+      {p.demo && <a class="demo" href={p.demo} target="_blank" rel="noopener noreferrer">{t.demo}</a>}
+      {
+        p.repo ? (
+          <a class="demo" href={p.repo} target="_blank" rel="noopener noreferrer">{t.code}</a>
+        ) : (
+          <span class="faint">{t.privateCode}</span>
+        )
+      }
+    </div>
+    {p.footnote && <p class="note">{p.footnote}</p>}
+  </div>
+</details>

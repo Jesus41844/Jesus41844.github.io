@@ -1,9 +1,7 @@
 /*
-  Direccion: papel de dibujo frio, no crema. El sitio es una hoja de
-  especificacion con una rejilla de horarios dibujada encima, asi que todo
-  es ortogonal: sin esquinas redondeadas, salvo un unico circulo que marca la
-  franja elegida. Ese circulo es lo unico curvo de la pagina, y por eso el
-  resto se lee como deliberadamente recto.
+  Direccion: hoja de especificacion, todo ortogonal. Solo curva el circulo que
+  marca la franja elegida en la rejilla. Barra lateral fija a la izquierda en
+  escritorio; en movil, una sola columna.
 */
 
 :root {
@@ -16,6 +14,8 @@
   --ink-faint: #58626a;
   --rule: #c3cace;
   --rule-soft: #d5d9dd;
+  /* Celda vacia de la rejilla */
+  --cell: #dde2e4;
 
   /* Tinta magnetica: una por proyecto */
   --azur: #1a6fa0;
@@ -28,12 +28,8 @@
   --indigo: #4a4fa3;
   --olive: #646414;
 
-  /* Curva propia para lo que el usuario pulsa. Las de CSS por defecto se
-     sienten debiles: el ease-out arranca rapido, que es justo lo que se ve. */
+  /* Curva propia: el ease-out por defecto arranca rapido, que es lo que se ve. */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-
-  --maxw: 72rem;
-  --measure: 44rem;
 
   --sans: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
   --cond: "IBM Plex Sans Condensed", "IBM Plex Sans", system-ui, sans-serif;
@@ -46,9 +42,10 @@
     --panel: #161b1f;
     --ink: #e6eaec;
     --ink-soft: #a8b2b8;
-    --ink-faint: #79838a;
+    --ink-faint: #8b959c;
     --rule: #2b3238;
     --rule-soft: #21272c;
+    --cell: #1c2227;
 
     --azur: #63a9d0;
     --amber: #d99a45;
@@ -73,8 +70,6 @@ body {
   background: var(--ground);
   color: var(--ink);
   font-family: var(--sans);
-  font-size: 1.0625rem;
-  line-height: 1.62;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -83,7 +78,7 @@ h1,
 h2,
 h3 {
   margin: 0;
-  line-height: 1.15;
+  font-family: var(--cond);
   font-weight: 600;
 }
 
@@ -94,29 +89,26 @@ p {
 
 a {
   color: inherit;
+  text-decoration: none;
+}
+
+/* dentro de un texto el enlace sí se subraya: sin él no se distingue */
+p a {
+  text-decoration: underline;
+}
+
+a:hover {
+  color: var(--azur);
 }
 
 :focus-visible {
-  outline: 2px solid var(--ink);
-  outline-offset: 3px;
+  outline: 2px solid var(--azur);
+  outline-offset: 4px;
 }
 
-.wrap {
-  max-width: var(--maxw);
-  margin-inline: auto;
-  padding-inline: clamp(1.25rem, 4vw, 2.5rem);
-}
-
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  margin: -1px;
-  padding: 0;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-  border: 0;
+::selection {
+  background: var(--azur);
+  color: var(--ground);
 }
 
 .skip {
@@ -135,895 +127,13 @@ a {
   font-size: 0.8rem;
 }
 
-/* ---------- encabezado ---------- */
-
-.masthead {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.5rem 1.5rem;
-  padding-block: 1.1rem;
-  border-bottom: 1px solid var(--ink);
-}
-
-.who {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.15rem 0.6rem;
-  font-family: var(--cond);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-}
-
-.who-name {
-  font-size: 1.02rem;
-  font-weight: 700;
-}
-
-.who-role {
-  font-family: var(--mono);
-  font-size: 0.72rem;
-  font-weight: 400;
-  letter-spacing: 0.1em;
-  color: var(--ink-faint);
-}
-
-.nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.35rem 1.1rem;
-  margin-left: auto;
-  font-family: var(--mono);
-  font-size: 0.72rem;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-}
-
-.nav a {
-  color: var(--ink-soft);
-  text-decoration: none;
-  padding-block: 0.15rem;
-  border-bottom: 1px solid transparent;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .nav a:hover {
-    color: var(--ink);
-    border-bottom-color: var(--ink);
-  }
-}
-
-.nav-lang {
-  color: var(--ink) !important;
-}
-
-/* ---------- portada ---------- */
-
-.hero {
-  padding-block: clamp(2.5rem, 7vw, 4.5rem) clamp(2rem, 5vw, 3rem);
-}
-
-.eyebrow {
-  font-family: var(--mono);
-  font-size: 0.72rem;
-  text-transform: uppercase;
-  letter-spacing: 0.16em;
-  color: var(--ink-faint);
-}
-
-/* La tesis domina; el nombre vive arriba, en el encabezado. Es una
-   inversion deliberada de la jerarquia que espera un portafolio. */
-.thesis {
-  font-family: var(--cond);
-  font-size: clamp(2.5rem, 7.6vw, 5rem);
-  font-weight: 700;
-  line-height: 0.94;
-  letter-spacing: -0.015em;
-  text-transform: uppercase;
-  text-wrap: balance;
-  max-width: 20ch;
-  margin-top: 1.1rem;
-}
-
-.lede {
-  max-width: var(--measure);
-  margin-top: 1.5rem;
-  font-size: 1.1rem;
-  color: var(--ink-soft);
-}
-
-/* El badge va antes del titular y no, despues: es lo unico de la portada que
-   responde "esta buscando trabajo", y si queda al final ya se leyo todo. */
-.hero-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  margin-bottom: 1.15rem;
-  padding: 0.24rem 0.6rem;
-  border: 1px solid var(--rule);
-  background: var(--panel);
-  font-family: var(--mono);
-  font-size: 0.72rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--ink);
-}
-
-.hero-badge-dot {
-  width: 0.5rem;
-  height: 0.5rem;
-  background: var(--moss);
-}
-
-.hero-ctas {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem 1.3rem;
-  margin-top: 1.5rem;
-}
-
-.cta {
-  font-family: var(--mono);
-  font-size: 0.74rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--ink);
-  padding-bottom: 0.15rem;
-  border-bottom: 1px solid var(--rule);
-}
-
-.cta:focus-visible {
-  border-bottom-color: var(--ink);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .cta:hover {
-    border-bottom-color: var(--ink);
-  }
-}
-
-/* ---------- la rejilla: el elemento que define el sitio ---------- */
-
-.week {
-  margin: clamp(2rem, 5vw, 3rem) 0 0;
-}
-
-.week-grid {
-  width: 100%;
-  border-collapse: collapse;
-  table-layout: fixed;
-  background: var(--panel);
-  border: 1px solid var(--ink);
-}
-
-.week-grid thead th {
-  padding: 0.55rem 0.3rem;
-  font-family: var(--mono);
-  font-size: 0.7rem;
-  font-weight: 500;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--ink-faint);
-  border-bottom: 1px solid var(--rule);
-}
-
-.week-grid th.week-corner {
-  width: 4.2rem;
-}
-
-.week-grid tbody th {
-  padding: 0.5rem 0.6rem;
-  font-family: var(--mono);
-  font-size: 0.7rem;
-  font-weight: 400;
-  font-variant-numeric: tabular-nums;
-  text-align: left;
-  color: var(--ink-faint);
-  border-bottom: 1px solid var(--rule-soft);
-  white-space: nowrap;
-}
-
-.week-grid tbody tr:last-child th,
-.week-grid tbody tr:last-child td {
-  border-bottom: 0;
-}
-
-.week-cell {
-  height: 2.5rem;
-  padding: 0;
-  border-bottom: 1px solid var(--rule-soft);
-  border-left: 1px solid var(--rule-soft);
-  vertical-align: middle;
-}
-
-.week-cell.is-picked {
-  position: relative;
-}
-
-.blk {
-  display: block;
-  height: 1.15rem;
-  margin-inline: 0.3rem;
-  background: var(--blk-color);
-  animation: paint 0.42s cubic-bezier(0.22, 0.8, 0.3, 1) both;
-  animation-delay: calc(var(--i) * 34ms + 120ms);
-  transition:
-    transform 0.18s ease,
-    box-shadow 0.18s ease,
-    opacity 0.18s ease;
-}
-
-.blk--azur {
-  --blk-color: var(--azur);
-}
-.blk--amber {
-  --blk-color: var(--amber);
-}
-.blk--crimson {
-  --blk-color: var(--crimson);
-}
-.blk--moss {
-  --blk-color: var(--moss);
-}
-.blk--plum {
-  --blk-color: var(--plum);
-}
-.blk--teal {
-  --blk-color: var(--teal);
-}
-.blk--rust {
-  --blk-color: var(--rust);
-}
-.blk--indigo {
-  --blk-color: var(--indigo);
-}
-.blk--olive {
-  --blk-color: var(--olive);
-}
-
-/* Al pasar por un proyecto abajo, sus bloques se levantan aqui arriba. */
-.blk.is-lit {
-  transform: scaleY(1.32);
-  box-shadow: 0 0 0 1px var(--ground), 0 0 0 2px var(--blk-color);
-}
-
-@keyframes paint {
-  from {
-    opacity: 0;
-    transform: scaleX(0.2);
-    transform-origin: left center;
-  }
-  to {
-    opacity: 1;
-    transform: scaleX(1);
-    transform-origin: left center;
-  }
-}
-
-/* El unico circulo de la pagina. */
-.week-cell.is-picked::after {
-  content: "";
-  position: absolute;
-  inset: 0.35rem 0.15rem;
-  border: 1px solid var(--ink);
-  border-radius: 999px;
-  animation: ring 0.5s cubic-bezier(0.22, 0.8, 0.3, 1) both;
-  animation-delay: 0.75s;
-}
-
-@keyframes ring {
-  from {
-    opacity: 0;
-    transform: scale(0.86);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-.week-foot {
-  display: grid;
-  grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
-  gap: 0.75rem 2.5rem;
-  margin-top: 1rem;
-  padding-top: 0.9rem;
-  border-top: 1px solid var(--rule);
-}
-
-.legend {
-  grid-row: span 2;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.3rem 0.9rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  font-family: var(--mono);
-  font-size: 0.75rem;
-  letter-spacing: 0.04em;
-  color: var(--ink-soft);
-  align-content: start;
-}
-
-.legend li {
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
-}
-
-.swatch {
-  width: 0.6rem;
-  height: 0.6rem;
-  flex: none;
-}
-
-.swatch--azur {
-  background: var(--azur);
-}
-.swatch--amber {
-  background: var(--amber);
-}
-.swatch--crimson {
-  background: var(--crimson);
-}
-.swatch--moss {
-  background: var(--moss);
-}
-.swatch--plum {
-  background: var(--plum);
-}
-.swatch--teal {
-  background: var(--teal);
-}
-.swatch--rust {
-  background: var(--rust);
-}
-.swatch--indigo {
-  background: var(--indigo);
-}
-.swatch--olive {
-  background: var(--olive);
-}
-
-.week-caption {
-  font-family: var(--mono);
-  font-size: 0.72rem;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: var(--ink-faint);
-}
-
-.week-note {
-  max-width: 34rem;
-  font-size: 0.95rem;
-  color: var(--ink-soft);
-}
-
-@media (max-width: 44rem) {
-  .week-foot {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .legend {
-    grid-row: auto;
-  }
-}
-
-/* ---------- bandas ---------- */
-
-.band {
-  padding-block: clamp(2.5rem, 6vw, 4rem);
-  border-top: 1px solid var(--ink);
-}
-
-.band-label {
-  font-family: var(--mono);
-  font-size: 0.72rem;
-  font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: 0.16em;
-  color: var(--ink-faint);
-}
-
-.band-intro {
-  max-width: var(--measure);
-  margin-top: 0.9rem;
-  font-size: 1.1rem;
-  color: var(--ink-soft);
-}
-
-/* ---------- proyectos ---------- */
-
-.project {
-  display: grid;
-  /* Texto a la izquierda, captura a la derecha. La columna angosta es la del
-     texto y la ancha la de la imagen. */
-  grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
-  gap: 0.4rem 2.5rem;
-  padding-block: 1.9rem;
-  border-top: 1px solid var(--rule);
-}
-
-.band .project:first-of-type {
-  margin-top: 1.9rem;
-}
-
-/* Nombre, tagline y descripcion comparten la columna izquierda; la captura va
-   en la derecha, en las dos primeras filas. Se coloca a mano en vez de confiar
-   en el autoplacement: con el orden del DOM, los bullets y los chips acababan
-   uno al lado del otro. */
-.project-head {
-  grid-column: 1;
-  grid-row: 1;
-  align-self: start;
-  position: relative;
-  padding-left: 0.85rem;
-  /* Anchos de la barra, sin px para poder dividirlos en la escala. */
-  --bar-rest: 3;
-  --bar-live: 7;
-}
-
-/* La barra es un pseudo y se anima con scaleX, no con `border-left-width`.
-   Animar un width dispara layout, y esto esta en las cuatro filas de proyecto:
-   cada hover recalculaba el arbol entero. Con transform solo se pinta.
-   El texto no se mueve en ninguno de los dos estados, porque el padding es
-   fijo: lo que crece es la barra, no el hueco. */
-.project-head::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0;
-  bottom: 0;
-  width: 3px;
-  background: var(--proj-color);
-  transform-origin: left center;
-  transition: transform 0.18s ease;
-}
-
-.project:focus-within .project-head::before {
-  transform: scaleX(calc(var(--bar-live) / var(--bar-rest)));
-}
-
-/* El hover va tras un gate de puntero fino. En tactil, tocar dispara :hover y
-   Safari lo deja pegado: la barra se quedaba en 7px para siempre. */
-@media (hover: hover) and (pointer: fine) {
-  .project:hover .project-head::before {
-    transform: scaleX(calc(var(--bar-live) / var(--bar-rest)));
-  }
-}
-
-.project[data-project="azur"] {
-  --proj-color: var(--azur);
-}
-.project[data-project="amber"] {
-  --proj-color: var(--amber);
-}
-.project[data-project="crimson"] {
-  --proj-color: var(--crimson);
-}
-.project[data-project="moss"] {
-  --proj-color: var(--moss);
-}
-.project[data-project="plum"] {
-  --proj-color: var(--plum);
-}
-.project[data-project="teal"] {
-  --proj-color: var(--teal);
-}
-.project[data-project="rust"] {
-  --proj-color: var(--rust);
-}
-.project[data-project="indigo"] {
-  --proj-color: var(--indigo);
-}
-.project[data-project="olive"] {
-  --proj-color: var(--olive);
-}
-
-.project-title {
-  font-family: var(--cond);
-  font-size: 1.5rem;
-  font-weight: 600;
-  letter-spacing: -0.005em;
-}
-
-.project-tagline {
-  margin-top: 0.2rem;
-  font-size: 0.95rem;
-  color: var(--ink-soft);
-}
-
-/* Lo primero que se escanea en vertical: qué puedes hacer con esto. */
-.project-status {
-  margin-top: 0.7rem;
-  font-family: var(--mono);
-  font-size: 0.72rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--proj-color);
-}
-
-/* La descripcion va en la columna izquierda, bajo el tagline y al lado de la
-   captura. El `max-width` de la medida editorial sobra: la columna de 15rem ya
-   es mas angosta que el, y aqui manda el ancho del grid. */
-.project-problem {
-  grid-column: 1;
-  grid-row: 2;
-  align-self: start;
-  margin: 0.8rem 0 0;
-  color: var(--ink-soft);
-}
-
-/* Los bullets ocupan las dos columnas: son la lista de lo que hace la app, y
-   medidos en la columna de 15rem salían en seis líneas de tres palabras.
-   `max-width` fuera a propósito, que es lo que los angostaba. */
-.project-points {
-  grid-column: 1 / -1;
-  grid-row: 3;
-  margin: 1.1rem 0 0;
-  padding-left: 1.05rem;
-  color: var(--ink-soft);
-}
-
-.project-points li {
-  margin-bottom: 0.35rem;
-}
-
-.project-points li::marker {
-  color: var(--proj-color);
-}
-
-.project-stack {
-  grid-column: 1 / -1;
-  grid-row: 4;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 0.5rem;
-  margin-top: 1rem;
-  font-family: var(--mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.03em;
-  color: var(--ink-faint);
-}
-
-.sep {
-  color: var(--rule);
-}
-
-.project-links {
-  grid-column: 1 / -1;
-  grid-row: 5;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.4rem 1.4rem;
-  margin-top: 0.9rem;
-}
-
-.link-go {
-  font-family: var(--mono);
-  font-size: 0.78rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  text-decoration: none;
-  border-bottom: 1px solid var(--ink);
-  padding-bottom: 0.1rem;
-}
-
-.link-go .arrow {
-  display: inline-block;
-  transition: transform 0.18s ease;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .link-go:hover .arrow {
-    transform: translateX(0.22em);
-  }
-}
-
-.link-off {
-  font-family: var(--mono);
-  font-size: 0.78rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--ink-faint);
-}
-
-.project-footnote {
-  grid-column: 1 / -1;
-  grid-row: 6;
-  max-width: var(--measure);
-  margin-top: 1rem;
-  padding-left: 0.85rem;
-  border-left: 1px solid var(--rule);
-  font-size: 0.9rem;
-  color: var(--ink-faint);
-}
-
-@media (max-width: 52rem) {
-  .project {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0;
-  }
-}
-
-/* Celda de ancho fijo en movil. Va aqui, al final, y no en la regla base: el
-   ancho en linea del marcado tiene prioridad sobre la regla base, y solo esta
-   media query, al venir despues, lo ajusta. Sin esto las celdas salian de dos
-   medidas distintas en un movil —una entrada de dos a 134px y una de tres a
-   86px— porque cada celda se repartia el sobrante. */
-/* La captura se trata como una figura de plano: marco de linea fina, fondo de
-   panel para la letterbox, y el pie en mono. Sin sombra y sin esquinas
-   redondeadas, porque el resto de la pagina es plano a proposito y una sombra
-   aqui romperia el mismo plano que sostiene todo. */
-/* La captura ocupa la derecha y las dos filas primeras, para medir lo que
-   miden el nombre y la descripcion juntos. */
-.project-shot {
-  grid-column: 2;
-  grid-row: 1 / span 2;
-  align-self: start;
-  margin: 0 0 1.15rem;
-}
-
-.project-shot img,
-.shot-empty {
-  display: block;
-  width: 100%;
-  aspect-ratio: 16 / 10;
-  object-fit: cover;
-  /* Pegada al borde izquierdo de la caja y arriba: la foto no flota en el
-     centro. Las capturas anchas se recortan por el lado derecho: alinear a la izquierda cambia
-     que parte de la interfaz sobrevive, y en una captura ancha lo que se
-     pierde es la mitad derecha. Es una decision consciente, no un descuido. */
-  object-position: left top;
-  border: 1px solid var(--rule);
-  background: var(--panel);
-}
-
-.shot-empty {
-  display: grid;
-  place-items: center;
-  color: var(--ink-faint);
-}
-
-.shot-empty::after {
-  content: "\2014";
-  font-family: var(--mono);
-  opacity: 0.55;
-}
-
-.project-shot figcaption {
-  margin-top: 0.4rem;
-  font-family: var(--mono);
-  font-size: 0.68rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--ink-faint);
-}
-
-.project-stack {
-  display: block;
-  margin-top: 1.1rem;
-}
-
-.project-stack-label {
-  display: block;
-  margin-bottom: 0.45rem;
-  font-family: var(--mono);
-  font-size: 0.68rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--ink-faint);
-}
-
-@media (max-width: 52rem) {
-  /* Una sola columna: se cancelan las colocaciones explicitas y cada bloque
-     vuelve al orden del DOM, que ya es el orden de lectura — nombre,
-     descripcion, captura, detalles. La captura queda entre la descripcion y
-     los bullets, que es donde se espera ver la evidencia.
-
-     Este bloque va DESPUES de todas las reglas de proyecto a proposito. La
-     especificidad es identica, asi que el orden es lo unico que gana: si se
-     pone antes, `.project-shot` vuelve a imposederse col=2 row=1/span 2 y la
-     grilla se queda con dos columnas, una de ancho cero. */
-  .project-head,
-  .project-shot,
-  .project-problem,
-  .project-points,
-  .project-stack,
-  .project-links,
-  .project-footnote {
-    grid-column: auto;
-    grid-row: auto;
-    min-width: 0;
-  }
-  .project-head {
-    margin-bottom: 0.9rem;
-  }
-  .project-problem {
-    margin: 0 0 1.15rem;
-  }
-}
-
-.chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.32rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.chips li {
-  padding: 0.16rem 0.5rem;
-  border: 1px solid var(--rule);
-  font-family: var(--mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.02em;
-  color: var(--ink-soft);
-}
-
-/* ---------- cargos ---------- */
-
-.role {
-  display: grid;
-  grid-template-columns: minmax(0, 13rem) minmax(0, 1fr);
-  gap: 0.3rem 2.5rem;
-  padding-block: 1.5rem;
-  border-top: 1px solid var(--rule);
-}
-
-.band .role:first-of-type {
-  margin-top: 1.9rem;
-}
-
-/* Aqui la fecha si es informacion: son cargos simultaneos y la columna
-   izquierda dice desde cuando empieza cada uno. */
-.role-when {
-  font-family: var(--mono);
-  font-size: 0.72rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-}
-
-.role-period {
-  color: var(--ink);
-}
-
-.role-meta {
-  color: var(--ink-faint);
-  margin-top: 0.15rem;
-}
-
-.role-title {
-  font-family: var(--cond);
-  font-size: 1.2rem;
-  font-weight: 600;
-}
-
-.role-org {
-  font-size: 0.92rem;
-  color: var(--ink-soft);
-  margin-top: 0.1rem;
-}
-
-.role-body {
-  max-width: var(--measure);
-  margin-top: 0.7rem;
-  color: var(--ink-soft);
-}
-
-.role-detail {
-  max-width: var(--measure);
-  margin-top: 0.5rem;
-  color: var(--ink-soft);
-}
-
-@media (max-width: 52rem) {
-  .role {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .role-when {
-    display: flex;
-    gap: 0.6rem;
-    margin-bottom: 0.4rem;
-  }
-  .role-meta {
-    margin-top: 0;
-  }
-}
-
-/* ---------- sobre mi ---------- */
-
-.about {
-  max-width: 42rem;
-  margin-top: 1.9rem;
-}
-
-.about-lead {
-  font-family: var(--cond);
-  font-size: 1.55rem;
-  font-weight: 600;
-  line-height: 1.24;
-  letter-spacing: -0.005em;
-  color: var(--ink);
-  margin-bottom: 1.2rem;
-}
-
-.about-para {
-  color: var(--ink-soft);
-  line-height: 1.66;
-}
-
-.about-para + .about-para {
-  margin-top: 0.85rem;
-}
-
-/* La pregunta que se repite y la palabra "pasantia" van mas oscuras que el
-   resto: son las dos unicas palabras del sitio que un reclutador deberia
-   poder encontrar escaneando. */
-.about-para strong {
-  font-weight: 600;
-  color: var(--ink);
-}
-
-/* ---------- contacto ---------- */
-
-/* Etiqueta de muestra de laboratorio: campos rotulados, sin caja. */
-.spec {
-  margin: 1.6rem 0 0;
-  max-width: var(--measure);
-  border-top: 1px solid var(--ink);
-}
-
-.spec-row {
-  display: grid;
-  grid-template-columns: 7rem minmax(0, 1fr);
-  gap: 1rem;
-  padding-block: 0.7rem;
-  border-bottom: 1px solid var(--rule);
-}
-
-.spec dt {
-  font-family: var(--mono);
-  font-size: 0.72rem;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: var(--ink-faint);
-}
-
-.spec dd {
-  margin: 0;
-  font-family: var(--mono);
-  font-size: 0.88rem;
-}
-
-.spec a {
-  /* inline-block para que `transform` aplique: un inline puro no se transforma. */
-  display: inline-block;
-  text-decoration: none;
-  border-bottom: 1px solid var(--rule);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .spec a:hover {
-    border-bottom-color: var(--ink);
-  }
-}
-
-@media (max-width: 40rem) {
-  .spec-row {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0.15rem;
-  }
-}
-
 /* ---------- pie ---------- */
 
 footer {
-  padding-block: 1.6rem 2.5rem;
-  border-top: 1px solid var(--ink);
+  max-width: 1280px;
+  margin-inline: auto;
+  padding: 1.6rem clamp(20px, 4vw, 40px) 2.5rem;
+  border-top: 1px solid var(--rule);
   font-family: var(--mono);
   font-size: 0.75rem;
   letter-spacing: 0.04em;
@@ -1060,341 +170,606 @@ footer {
   margin-left: auto;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.001ms !important;
-    animation-delay: 0ms !important;
-    transition-duration: 0.001ms !important;
-  }
+/* ---------- estructura ---------- */
+
+.wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 64px clamp(20px, 4vw, 40px);
 }
 
-/* ---------- el pulso ----------
-
-En un telefono no hay hover: el puntero no existe hasta que tocas. Sin este
-bloque, tocar un enlace no daba ninguna señal de que hubiera pasado, y el
-menu se sintia muerto. `:active` es el unico feedback real en tactil, asi que
-tiene que existir aunque no se vea en escritorio.
-
-0.97 es suficiente para notarse y poco para que el texto se descentre. 160ms
-con curva ease-out propia: el dedo no deberia esperar a que la interfaz
-reaccione. Sin transicion, el cambio seria instantaneo y leeriamos como un
-parpadeo en vez de como una pulsacion. */
-.cta,
-.link-go,
-.nav a,
-.spec a {
-  transition: transform 0.16s var(--ease-out);
+.wrap > main {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 88px;
 }
 
-.cta:active,
-.link-go:active,
-.nav a:active,
-.spec a:active {
-  transform: scale(0.97);
+.sec {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 }
 
-/* ---------- prosa justificada ----------
-
-Se aplica solo a los bloques de prosa ancha, de 672px para arriba. A esa
-medida el interletraje se absorbe con los espacios y no se nota. La
-descripcion de los proyectos queda fuera a proposito: vive en una columna de
-15rem, y a 240px justificar abre huecos de dos o tres palabras entre linea y
-linea, que en una columna tan angosta se leen como un fallo y no como una
-decision tipografica.
-
-No se activa `hyphens`: el ancho no lo pide, y los guiones a la mitad de la
-linea rompen el aire tecnico de la pagina. */
-.lede,
-.band-intro,
-.role-body,
-.role-detail,
-.about-lead,
-.about-para,
-.project-points li,
-.project-footnote {
-  text-align: justify;
+.sec > h2 {
+  margin: 0 0 4px;
+  font-size: 22px;
 }
 
-/* ---------- participaciones y certificaciones ---------- */
-
-/* Una participación se dibuja con la misma retícula que un cargo, porque es
-   la misma ficha: fecha a la izquierda, relato a la derecha. La foto va arriba
-   de la columna del relato, con el mismo marco de línea fina que los proyectos,
-   para que las tres secciones hablen el mismo idioma visual. */
-.part {
-  grid-column: 1 / -1;
-  display: grid;
-  grid-template-columns: minmax(0, 9rem) minmax(0, 1fr);
-  gap: 0.4rem 2.5rem;
-  padding-block: 1.5rem;
-  border-top: 1px solid var(--rule);
+.sec > h2.h-lg,
+.sec--lead h2 {
+  font-size: 28px;
 }
 
-.part-when {
-  align-self: start;
+.mono,
+.faint,
+.edate {
   font-family: var(--mono);
-}
-
-.part-period {
-  color: var(--ink);
-  font-size: 0.82rem;
-}
-
-.part-kind {
-  margin-top: 0.25rem;
-  font-size: 0.72rem;
+  font-size: 12px;
   color: var(--ink-faint);
 }
 
-.part-shot {
-  grid-column: 1 / -1;
-  /* Las fotos de evento son evidencia, no el trabajo principal: los proyectos
-     lo son. A ancho de columna completa, ocho participaciones son una columna
-     interminable de scroll, asi que se acotan y el relato toma el aire. */
-  max-width: 32rem;
-  margin: 0 0 0.2rem;
+summary {
+  list-style: none;
+  cursor: pointer;
 }
 
-.part-shot img {
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
-  /* Centrada, no pegada a la izquierda: en fotos de evento lo que importa es
-     la persona, y con `left` se salía del encuadre. Las capturas de los
-     proyectos, en cambio, siguen a la izquierda: ahí lo que se recorta es la
-     parte derecha de una tabla. */
-  object-position: center center;
-  border: 1px solid var(--rule);
+summary::-webkit-details-marker {
+  display: none;
+}
+
+summary:hover {
   background: var(--panel);
 }
 
-.part-shot figcaption {
-  margin-top: 0.4rem;
-  font-family: var(--mono);
-  font-size: 0.72rem;
-  color: var(--ink-faint);
+summary:focus-visible {
+  outline-offset: 2px;
 }
 
-.part-role {
-  font-family: var(--cond);
-  font-size: 1.18rem;
-  font-weight: 600;
-  letter-spacing: 0.01em;
-  line-height: 1.15;
-  text-transform: uppercase;
-}
-
-.part-org {
-  margin-top: 0.2rem;
-  font-family: var(--mono);
-  font-size: 0.82rem;
-  color: var(--ink-soft);
-}
-
-.part-body {
-  margin-top: 0.7rem;
-  max-width: var(--measure);
-  color: var(--ink-soft);
-  text-align: justify;
-}
-
-/* Certificaciones: fila densa de dato, sin relato. */
-.cert {
-  grid-column: 1 / -1;
-  display: grid;
-  grid-template-columns: minmax(0, 9rem) minmax(0, 1fr) minmax(0, 13rem);
-  gap: 0.4rem 2.5rem;
-  align-items: baseline;
-  padding-block: 0.85rem;
+details {
   border-top: 1px solid var(--rule);
 }
 
-.cert-when {
-  align-self: start;
-  font-family: var(--mono);
+.chev {
+  flex: none;
+  color: var(--ink-soft);
 }
 
-.cert-date {
-  color: var(--ink);
-  font-size: 0.82rem;
+details[open] > summary .chev {
+  transform: rotate(45deg);
 }
 
-.cert-hours {
-  margin-top: 0.25rem;
-  font-family: var(--sans);
-  font-size: 0.86rem;
-  font-weight: 600;
-  color: var(--proj-color, var(--ink));
+@media (prefers-reduced-motion: no-preference) {
+  .chev {
+    transition: transform 0.25s var(--ease-out);
+  }
+  .nav-bar {
+    transition: width 0.3s var(--ease-out);
+  }
 }
 
-.cert-name {
+/* ---------- barra lateral ---------- */
+
+/* El relleno de 6px evita que overflow recorte el contorno de foco. */
+.side {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding: 6px;
+  margin: -6px;
+}
+
+.id {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.id h1 {
   font-family: var(--cond);
-  font-size: 1.02rem;
-  font-weight: 600;
-  line-height: 1.2;
+  font-weight: 700;
+  font-size: 44px;
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
 }
 
-.cert-meta,
-.cert-cred {
-  margin-top: 0.2rem;
+.thesis {
+  font-family: var(--cond);
+  font-weight: 500;
+  font-size: 23px;
+  line-height: 1.3;
+}
+
+.avail {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+.avail-dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  background: var(--moss);
+}
+
+.week {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.week-grid {
+  display: grid;
+  grid-template-columns: 40px repeat(5, minmax(0, 1fr));
+  gap: 3px;
   font-family: var(--mono);
-  font-size: 0.75rem;
+  font-size: 12px;
   color: var(--ink-faint);
 }
 
-.cert-kind {
+.week-day {
+  text-align: center;
+}
+
+.week-hour {
+  line-height: 20px;
+}
+
+.week-cell {
+  height: 20px;
+  background: var(--cell);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.week-pick {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid var(--ink);
+}
+
+.legend {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px 12px;
   font-family: var(--mono);
-  font-size: 0.72rem;
+  font-size: 12px;
+  color: var(--ink-soft);
+}
+
+.legend > span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.swatch {
+  flex: none;
+  width: 8px;
+  height: 8px;
+}
+
+.legend-name {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.nav {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.nav a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--ink-faint);
+}
+
+.nav a[aria-current] {
+  color: var(--ink);
+}
+
+.nav-bar {
+  height: 1px;
+  width: 24px;
+  background: currentColor;
+}
+
+.nav a[aria-current] .nav-bar {
+  width: 48px;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  font-family: var(--mono);
+  font-size: 12px;
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  color: var(--ink-faint);
-  text-align: right;
 }
 
-@media (max-width: 52rem) {
-  .part,
-  .cert {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0;
-  }
-  .cert-kind {
-    text-align: left;
-    margin-top: 0.3rem;
-  }
-  .part-body {
-    margin-top: 0.6rem;
-  }
+/* ---------- proyectos ---------- */
+
+.sec--lead {
+  gap: 28px;
 }
 
-/* La foto de un cargo va arriba de la columna del relato, con el mismo marco
-   que las capturas de los proyectos: mismo lenguaje visual en las tres
-   secciones. */
-.role-shot {
-  margin: 0 0 0.9rem;
+.lead-head {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 640px;
 }
 
-.role-shot img {
+.lead-intro {
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  gap: 40px 28px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border-top: 3px solid var(--c);
+  padding-top: 16px;
+  min-width: 0;
+}
+
+.card h3 {
+  font-size: 24px;
+}
+
+.card-problem {
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+
+.shot {
+  margin: 0;
+}
+
+.shot img,
+.shot-empty {
+  display: block;
   width: 100%;
   aspect-ratio: 16 / 10;
-  object-fit: cover;
-  object-position: center center;
-  border: 1px solid var(--rule);
   background: var(--panel);
 }
 
-.role-shot figcaption {
-  margin-top: 0.4rem;
+.shot img {
+  object-position: left top;
+}
+
+.shot-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
   font-family: var(--mono);
-  font-size: 0.72rem;
+  font-size: 12px;
+  color: var(--ink-soft);
+}
+
+.shot figcaption,
+.shots figcaption,
+.shots-cap {
+  margin-top: 6px;
+  font-family: var(--mono);
+  font-size: 12px;
   color: var(--ink-faint);
 }
-/* Una foto vertical sola —el poster de la Expo— en el marco de 16:9 con
-   `contain` dejaba barras laterales enormes y el poster pequeno en el centro. Va
-   en un cuadro y con `cover`, que recorta por arriba y por abajo: en esa foto
-   lo que sobra era techo y piso. Y centrado en la pagina, no pegado a la
-   izquierda como las demas.
 
-   El ratio va en el `img` y no en la figura porque la imagen trae su propio
-   `aspect-ratio`, que es mas especifico y gana. Y este bloque va DESPUES de
-   `.part-shot img` por lo mismo: misma especificidad, gana el orden. Puesto
-   antes no hacia nada, que fue lo que paso dos veces. */
-.part-shot--tall,
-.role-shot--tall {
-  max-width: 34rem;
-  margin-inline: auto;
+.plinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  font-family: var(--mono);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
 }
 
-.part-shot--tall img,
-.role-shot--tall img {
-  aspect-ratio: 1 / 1;
+.plinks .demo,
+.card .plinks a:first-child {
+  color: var(--c);
 }
 
+.more {
+  border-top: 0;
+}
 
-/* Las fotos de una participacion van en una rejilla de celdas iguales que
-   ocupa todo el ancho disponible.
+.more-sum {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 12px;
+  margin-inline: -12px;
+  font-family: var(--mono);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-soft);
+}
 
-   Antes era una tira con `flex: 1 1 8rem` y celdas de 4:3, y eso daba tres
-   problemas a la vez: las miniaturas quedaban chicas, se alineaban a la
-   izquierda dejando la derecha vacía, y como cada celda se repartía el espacio
-   sobrante las de una misma entrada acababan de tamaños distintos.
+.points {
+  margin: 8px 0 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
 
-   Cuadradas en vez de 4:3 porque las fuentes son de orientación dispar: una
-   vertical de 541x1200 en un marco 4:3 deja ver el 34% del alto —la placa con
-   la que trabajamos salía como un fragmento amarillo— y en un cuadrado se ve
-   casi la mitad. */
-.part-strip {
-  grid-column: 1 / -1;
+.note {
+  margin-top: 12px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink-faint);
+}
+
+/* Otros proyectos */
+
+.prow {
   display: grid;
-  /* El numero de celdas lo dice `--n` en el marcado y lo lee esta regla.
-
-     Se descarta `auto-fit` a proposito: el navegador calculaba cuantas celdas
-     de 348px caben y creaba una de mas cuando sobra sitio, y esa celda vacia
-     se quedaba con sus 348px dejando el aire de un lado. Peor aun, con un pie
-     de galeria presente el colapso de la celda vacia no ocurria, y la entrada
-     quedaba descentrada. Depender de que `auto-fit` colapse bien es depender
-     de un detalle del algoritmo; pasar el numero es determinista.
-
-     El ancho sale de los 348px de las celdas del Hackathon COPA, que es la
-     medida que se pidio. El `minmax(0, ...)` deja que en angosto la celda
-     encoja: con un ancho fijo desbordaba 14px en un movil de 320. */
-  grid-template-columns: repeat(var(--n, 3), minmax(0, 21.75rem));
-  justify-content: center;
-  gap: 0.7rem;
-  margin: 0.7rem 0 0.2rem;
+  grid-template-columns: 10px minmax(150px, 1fr) minmax(0, 2fr) minmax(120px, 0.9fr);
+  gap: 20px;
+  align-items: baseline;
+  padding: 16px 12px;
 }
 
-.part-thumb {
+.pdot {
+  width: 10px;
+  height: 10px;
+  background: var(--c);
+}
+
+.ptitle {
+  font-family: var(--cond);
+  font-weight: 600;
+  font-size: 18px;
+}
+
+.ptag {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+.pstatus {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--ink-faint);
+}
+
+.dbody {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  max-width: 680px;
+  padding: 4px 12px 24px 42px;
+}
+
+.dbody .points {
+  margin: 0;
+}
+
+.dbody .note {
+  margin: 0;
+}
+
+.dproblem {
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.shot--row {
+  width: 100%;
+  max-width: 420px;
+}
+
+/* ---------- filas desplegables ---------- */
+
+.erow {
+  display: grid;
+  grid-template-columns: 130px minmax(0, 1fr) 16px;
+  gap: 20px;
+  align-items: baseline;
+  padding: 16px 12px;
+}
+
+.etext {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.etitle {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.esub {
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+.ebody {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 0 12px 24px 162px;
+}
+
+.ebody p {
+  max-width: 620px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+
+.shots {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+  width: 100%;
+  max-width: 620px;
+}
+
+.shots--one {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 420px;
+}
+
+.shots figure {
   margin: 0;
   min-width: 0;
 }
 
-.part-thumb img {
+.shots img {
+  display: block;
   width: 100%;
-  aspect-ratio: 1 / 1;
+  aspect-ratio: 4 / 3;
   object-fit: cover;
-  /* Centrada, no pegada a la izquierda: en estas fotos lo que importa es la
-     persona, y con `left` las personas se salían del encuadre al recortar. */
-  object-position: center center;
-  border: 1px solid var(--rule);
   background: var(--panel);
 }
 
-.part-thumb figcaption {
-  margin-top: 0.3rem;
-  font-family: var(--mono);
-  font-size: 0.68rem;
-  line-height: 1.3;
-  color: var(--ink-faint);
+.shots--one img {
+  aspect-ratio: auto;
+  max-height: 420px;
+  object-fit: contain;
+  object-position: left top;
 }
 
-/* Cuando todas las fotos de una entrada comparten un pie, va uno solo debajo
-   de la fila y centrado. Antes era un item mas de la rejilla y salia metido en
-   la primera columna, alineado a la izquierda con la foto de al lado. */
-.part-strip-cap {
+.shots-cap {
   grid-column: 1 / -1;
-  margin-top: 0.45rem;
-  font-family: var(--mono);
-  font-size: 0.68rem;
-  line-height: 1.3;
-  color: var(--ink-faint);
-  text-align: center;
+  margin: 0;
 }
 
+/* ---------- sobre mi y contacto ---------- */
 
-/* Celda de la galeria en movil. Va DESPUES de la regla base de `.part-strip`, no
-   antes: las dos tienen la misma especificidad, asi que gana la que aparece
-   despues en la hoja. Puesta antes, la regla base la pisaba y la celda seguia
-   saliendo de 348px repartiendo el sobrante —una galeria de dos a 164px y una
-   de tres a 106px— en vez de medir las dos lo mismo.
+.about {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 640px;
+}
 
-   5.3rem son 85px, que es lo que cabe en tres dentro de un contenedor de 280px.
+.about p {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
 
-   Sin `!important`: las columnas las arma el CSS y no el marcado, que solo
-   pasa `--n`. Con las columnas en linea, ningun media query podia ajustarlas. */
-@media (max-width: 52rem) {
-  .part-strip {
-    grid-template-columns: repeat(var(--n, 3), minmax(0, 5.3rem));
+.about p.about-lead {
+  font-family: var(--cond);
+  font-weight: 500;
+  font-size: 23px;
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+.about strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.contact {
+  gap: 16px;
+  max-width: 640px;
+  border-top: 1px solid var(--rule);
+  padding-top: 40px;
+}
+
+.contact > h2 {
+  margin: 0;
+}
+
+.contact-body {
+  font-size: 18px;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+
+.contact-mail {
+  font-family: var(--mono);
+  font-size: 15px;
+  color: var(--amber);
+}
+
+@media (min-width: 1100px) {
+  .wrap {
+    flex-direction: row;
+    gap: 80px;
+  }
+
+  .side {
+    position: sticky;
+    top: 48px;
+    align-self: flex-start;
+    flex: 0 0 352px; /* 340 de contenido + 6px de aire a cada lado para el foco */
+    max-height: calc(100vh - 96px);
+    overflow-y: auto;
+  }
+}
+
+@media (max-width: 640px) {
+  .prow {
+    grid-template-columns: 10px minmax(0, 1fr);
+    row-gap: 6px;
+  }
+  .prow > .pspan {
+    grid-column: 2;
+  }
+  .erow {
+    grid-template-columns: minmax(0, 1fr) 16px;
+    row-gap: 4px;
+  }
+  .erow > .edate {
+    grid-column: 1 / -1;
+  }
+  .ebody,
+  .dbody {
+    padding: 0 12px 20px;
+  }
+  .deskonly {
+    display: none !important;
   }
 }

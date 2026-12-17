@@ -1,8 +1,8 @@
 # Portafolio — Jesús de Gracia
 
 Sitio estático con los proyectos y la experiencia. Astro genera HTML y no hay
-framework en el cliente: doce líneas de JavaScript plano, y solo para
-encender los bloques de un proyecto al pasar por su fila.
+framework en el cliente: un script pequeño que marca en la barra lateral la
+sección que se está leyendo.
 
 ## Estructura
 
@@ -15,11 +15,11 @@ src/
 │   ├── about/          # La seccion "Sobre mi", una hoja por idioma
 │   ├── participaciones/# Un evento con fecha, misma forma que experience
 │   └── certificaciones/# Una constancia: entidad, fecha y horas
-├── components/         # Hero, WeekGrid, ProjectCard, RoleItem, About
-├── layouts/Base.astro  # Metadatos, OpenGraph, hreflang alternos, el script
+├── components/         # Home, Sidebar, WeekGrid, ProjectCard, ProjectRow, Row, Gallery, About
+├── layouts/Base.astro  # Metadatos, OpenGraph, hreflang alternos, el pie
 ├── lib/i18n.ts         # Textos de interfaz por idioma
 ├── lib/palette.ts      # Un color por proyecto
-├── lib/weekgrid.ts     # La semana tipo que se dibuja en el hero
+├── lib/weekgrid.ts     # La semana tipo que se dibuja en la barra lateral
 ├── pages/
 │   ├── index.astro     # Español, en /
 │   └── en/index.astro  # Inglés, en /en/

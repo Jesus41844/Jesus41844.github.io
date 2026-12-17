@@ -2,6 +2,7 @@
 id: verificador-hackathon
 locale: en
 order: 6
+featured: true
 title: Hackathon Verifier
 tagline: An agent that watches that the rules are followed.
 problem: >-

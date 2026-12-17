@@ -2,6 +2,7 @@
 id: vision
 locale: es
 order: 7
+featured: true
 title: Vision
 tagline: Un secretario personal en Telegram
 problem: >-
@@ -25,6 +26,8 @@ stack:
   - Drizzle
   - QStash
   - Vitest
+image: /projects/vision.png
+imageCaption: el sitio web privado de Vision, con las tareas y la quincena difuminadas
 footnote: >-
   El repositorio es privado y el bot solo responde a mi cuenta de Telegram.
 ---

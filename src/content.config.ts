@@ -7,6 +7,8 @@ const projects = defineCollection({
     id: z.string(),
     locale: z.enum(['es', 'en']),
     order: z.number(),
+    /** Tarjeta grande arriba; el resto va como fila desplegable. */
+    featured: z.boolean().optional(),
     title: z.string(),
     tagline: z.string(),
     problem: z.string(),
@@ -83,7 +85,7 @@ const experience = defineCollection({
 
 /**
  * Misma forma que `experience`, a proposito: asi las participaciones se
- * renderizan con `RoleItem.astro` sin tocar el componente. Lo que cambia es el
+ * renderizan con `Row.astro` sin tocar el componente. Lo que cambia es el
  * destino —un cargo se sostiene en el tiempo, una participacion es un evento
  * con fecha— y por eso va en su propia coleccion y no como un `track` mas.
  */

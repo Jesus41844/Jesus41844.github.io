@@ -1,0 +1,23 @@
+---
+import Plus from './Plus.astro';
+
+interface Props {
+  period: string;
+  title: string;
+  sub?: string;
+}
+
+const { period, title, sub } = Astro.props;
+---
+
+<details>
+  <summary class="erow">
+    <span class="edate">{period}</span>
+    <span class="etext">
+      <span class="etitle">{title}</span>
+      {sub && <span class="esub">{sub}</span>}
+    </span>
+    <Plus />
+  </summary>
+  <div class="ebody"><slot /></div>
+</details>

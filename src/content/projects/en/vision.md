@@ -2,6 +2,7 @@
 id: vision
 locale: en
 order: 7
+featured: true
 title: Vision
 tagline: A personal assistant on Telegram
 problem: >-
@@ -25,6 +26,8 @@ stack:
   - Drizzle
   - QStash
   - Vitest
+image: /projects/vision.png
+imageCaption: Vision's private website, with tasks and pay-period figures blurred
 footnote: >-
   The repository is private and the bot only answers my own Telegram account.
 ---

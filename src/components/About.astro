@@ -1,41 +1,25 @@
 ---
-import { copy, type Locale } from '../lib/i18n';
-
 interface Props {
-  locale: Locale;
   lead: string;
   body: string[];
+  label: string;
 }
 
-const { locale, lead, body } = Astro.props;
-const t = copy[locale];
+const { lead, body, label } = Astro.props;
 
-/**
- * El unico markdown que se acepta aqui: **negrita**. Se decide a mano en vez
- * de pasar el texto por un parser entero, porque el unico uso real es dejar
- * una frase mas oscura que el resto: la pregunta que se repite. Antes eran
- * dos, con la palabra "pasantia", pero esa pego a la seccion de Contacto y
- * repetirla a cuatro pantallas era el mismo problema resuelto al reves.
- * Si alguien mete un enlace o una lista aqui, no sale.
- */
-const rich = (s: string) =>
-  s.split(/(\*\*[^*]+\*\*)/g).filter(Boolean).map((part) =>
-    part.startsWith('**') && part.endsWith('**')
-      ? { text: part.slice(2, -2), strong: true }
-      : { text: part, strong: false },
-  );
+// Lo único que se acepta aquí es **negrita**: se parte a mano en vez de traer un parser.
+const rich = (s: string) => s.split(/(\*\*[^*]+\*\*)/g).filter(Boolean);
 ---
 
-<section id="about" class="band">
-  <h2 class="band-label">{t.aboutLabel}</h2>
-
+<section id="sobre-mi" class="sec">
+  <h2>{label}</h2>
   <div class="about">
     <p class="about-lead">{lead}</p>
     {
       body.map((para) => (
-        <p class="about-para">
+        <p>
           {rich(para).map((part) =>
-            part.strong ? <strong>{part.text}</strong> : <span>{part.text}</span>,
+            part.startsWith('**') ? <strong>{part.slice(2, -2)}</strong> : part,
           )}
         </p>
       ))

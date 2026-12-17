@@ -2,6 +2,7 @@
 id: horarios-greb
 locale: es
 order: 2
+featured: true
 title: Horarios
 tagline: ¿Cuándo estamos todos libres?
 problem: >-

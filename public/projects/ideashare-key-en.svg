@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="Diagram: Wayland, wlr-screencopy capture, LD_PRELOAD, unmodified Huawei client, USB dongle and IdeaHub whiteboard">
+<style>
+.box{fill:#e8ebec;stroke:#c3cace;stroke-width:2}
+.mine{fill:#e8ebec;stroke:#4a4fa3;stroke-width:3}
+.t{font:600 22px "IBM Plex Sans Condensed","IBM Plex Sans",system-ui,sans-serif;fill:#12161a;text-anchor:middle}
+.tm{fill:#4a4fa3}
+.s{font:16px "IBM Plex Mono",ui-monospace,Consolas,monospace;fill:#4d565d;text-anchor:middle}
+.a{stroke:#4d565d;stroke-width:2}
+#h path{fill:#4d565d}
+.l{text-anchor:start}
+@media (prefers-color-scheme:dark){
+.box{fill:#0f1215;stroke:#2b3238} .mine{fill:#0f1215;stroke:#9ea3e8}
+.t{fill:#e6eaec} .tm{fill:#9ea3e8} .s{fill:#a8b2b8} .a{stroke:#a8b2b8} #h path{fill:#a8b2b8}
+}
+</style>
+<defs><marker id="h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z"/></marker></defs>
+<rect class="box" x="10" y="24" width="180" height="124"/>
+<text class="t" x="100.0" y="79.0">Wayland</text>
+<text class="s" x="100.0" y="105.0">Hyprland</text>
+<rect class="mine" x="230" y="24" width="180" height="124"/>
+<text class="t tm" x="320.0" y="79.0">wlr-screencopy</text>
+<text class="s" x="320.0" y="105.0">~30 fps capture</text>
+<rect class="mine" x="450" y="24" width="180" height="124"/>
+<text class="t tm" x="540.0" y="68.0">LD_PRELOAD</text>
+<text class="s" x="540.0" y="94.0">swaps only the</text>
+<text class="s" x="540.0" y="116.0">root window read</text>
+<rect class="box" x="450" y="212" width="180" height="124"/>
+<text class="t" x="540.0" y="267.0">Huawei client</text>
+<text class="s" x="540.0" y="293.0">unmodified</text>
+<rect class="box" x="230" y="212" width="180" height="124"/>
+<text class="t" x="320.0" y="267.0">USB dongle</text>
+<text class="s" x="320.0" y="293.0">IdeaShare Key</text>
+<rect class="box" x="10" y="212" width="180" height="124"/>
+<text class="t" x="100.0" y="267.0">Whiteboard</text>
+<text class="s" x="100.0" y="293.0">IdeaHub</text>
+<line class="a" x1="190" y1="86" x2="226" y2="86" marker-end="url(#h)"/>
+<line class="a" x1="410" y1="86" x2="446" y2="86" marker-end="url(#h)"/>
+<line class="a" x1="540" y1="148" x2="540" y2="208" marker-end="url(#h)"/>
+<line class="a" x1="450" y1="274" x2="414" y2="274" marker-end="url(#h)"/>
+<line class="a" x1="230" y1="274" x2="194" y2="274" marker-end="url(#h)"/>
+<rect class="mine" x="10" y="360" width="14" height="14"/><text class="s l" x="34" y="372" text-anchor="start">what I wrote</text>
+<rect class="box" x="230" y="360" width="14" height="14"/><text class="s l" x="254" y="372" text-anchor="start">Huawei and the system</text>
+</svg>

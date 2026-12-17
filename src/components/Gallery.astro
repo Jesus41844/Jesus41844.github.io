@@ -1,0 +1,31 @@
+---
+interface Props {
+  images: { src: string; caption?: string; fit?: 'cover' | 'contain' }[];
+  /** Prefijo del texto alternativo: evento u organización. */
+  label: string;
+  /** Texto alternativo cuando la foto no trae pie. */
+  fallback: string;
+  /** Pie único cuando todas las fotos comparten uno. */
+  caption?: string;
+}
+
+const { images, label, fallback, caption } = Astro.props;
+---
+
+<div class:list={['shots', { 'shots--one': images.length === 1 }]}>
+  {
+    images.map((im) => (
+      <figure>
+        <img
+          src={im.src}
+          alt={`${label}: ${im.caption ?? fallback}`}
+          loading="lazy"
+          decoding="async"
+          style={im.fit ? `object-fit:${im.fit}` : undefined}
+        />
+        {(images.length === 1 || !caption) && im.caption && <figcaption>{im.caption}</figcaption>}
+      </figure>
+    ))
+  }
+  {images.length > 1 && caption && <p class="shots-cap">{caption}</p>}
+</div>

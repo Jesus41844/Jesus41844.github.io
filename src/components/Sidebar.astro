@@ -1,0 +1,81 @@
+---
+import WeekGrid from './WeekGrid.astro';
+import { copy, links, otherLocale, type Locale } from '../lib/i18n';
+
+interface Props {
+  locale: Locale;
+  nav: { id: string; label: string }[];
+}
+
+const { locale, nav } = Astro.props;
+const t = copy[locale];
+const alt = otherLocale[locale];
+---
+
+<aside class="side">
+  <div class="id">
+    <h1>{t.name}</h1>
+    <p class="thesis">{t.thesis}</p>
+    <p class="avail"><span class="avail-dot" aria-hidden="true"></span>{t.availability}</p>
+  </div>
+
+  <WeekGrid locale={locale} />
+
+  <nav class="nav deskonly" aria-label={t.navAria}>
+    {
+      nav.map((n, i) => (
+        <a href={`#${n.id}`} aria-current={i === 0 ? 'location' : undefined}>
+          <span class="nav-bar"></span>
+          {n.label}
+        </a>
+      ))
+    }
+  </nav>
+
+  <div class="links">
+    <a href={`mailto:${links.email}`}>{t.ctaEmail}</a>
+    <a href={links.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+    <a href={links.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    <span class="faint">{t.cvSoon}</span>
+    <a href={locale === 'es' ? '/en/' : '/'} hreflang={alt} lang={alt}>{t.navLang}</a>
+  </div>
+</aside>
+
+<script>
+  // Sin JS los enlaces siguen saltando a su sección; esto solo marca la activa.
+  const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('.nav a'));
+  const sections = links.map((a) => document.getElementById(a.hash.slice(1))!);
+  let lockUntil = 0;
+  let raf = 0;
+
+  const show = (i: number) =>
+    links.forEach((a, j) =>
+      j === i ? a.setAttribute('aria-current', 'location') : a.removeAttribute('aria-current'),
+    );
+
+  const update = () => {
+    raf = 0;
+    if (Date.now() < lockUntil) return;
+    // La línea va cerca del borde superior: con 35 % una sección corta cedía a la siguiente.
+    const line = Math.min(160, innerHeight * 0.3);
+    let active = 0;
+    sections.forEach((s, i) => {
+      if (s.getBoundingClientRect().top <= line) active = i;
+    });
+    if (scrollY + innerHeight >= document.documentElement.scrollHeight - 4) active = sections.length - 1;
+    show(active);
+  };
+  const tick = () => {
+    raf ||= requestAnimationFrame(update);
+  };
+
+  addEventListener('scroll', tick, { passive: true });
+  addEventListener('resize', tick);
+  links.forEach((a, i) =>
+    a.addEventListener('click', () => {
+      lockUntil = Date.now() + 600;
+      show(i);
+    }),
+  );
+  update();
+</script>

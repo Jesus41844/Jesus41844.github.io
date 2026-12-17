@@ -1,119 +1,53 @@
 ---
+import type { CollectionEntry } from 'astro:content';
+import Plus from './Plus.astro';
+import { copy, type Locale } from '../lib/i18n';
 import type { ColorName } from '../lib/palette';
 
 interface Props {
-  title: string;
-  tagline: string;
-  problem: string;
-  highlights: string[];
-  stack: string[];
-  repo?: string;
-  demo?: string;
-  footnote?: string;
-  image?: string;
-  imageCaption?: string;
-  imageFit?: 'cover' | 'contain';
+  p: CollectionEntry<'projects'>['data'];
   color: ColorName;
-  status: string;
-  demoLabel: string;
-  codeLabel: string;
-  noDemoLabel: string;
-  privateLabel: string;
-  shotCaption: string;
-  noShot: string;
-  stackLabel: string;
+  locale: Locale;
 }
 
-const {
-  title,
-  tagline,
-  problem,
-  highlights,
-  stack,
-  repo,
-  demo,
-  footnote,
-  image,
-  imageCaption,
-  imageFit,
-  color,
-  status,
-  demoLabel,
-  codeLabel,
-  noDemoLabel,
-  privateLabel,
-  shotCaption,
-  noShot,
-  stackLabel,
-} = Astro.props;
+const { p, color, locale } = Astro.props;
+const t = copy[locale];
 ---
 
-<article class="project" data-project={color}>
-      <div class="project-head">
-        <h3 class="project-title">{title}</h3>
-        <p class="project-tagline">{tagline}</p>
-        <p class="project-status">{status}</p>
-      </div>
-
-      {/* La descripcion va antes que la captura en el DOM: en el grid de
-          escritorio se placingan en columna propia al lado de la imagen, y en
-          una sola columna caen en este orden, que es el que se lee. */}
-      <p class="project-problem">{problem}</p>
-
-
-  <figure class="project-shot">
+<article class="card" style={`--c:var(--${color})`}>
+  <figure class="shot">
     {
-      image ? (
-        <>
-          <img
-            src={image}
-            alt={`${title}: captura de la aplicación`}
-            loading="lazy"
-            decoding="async"
-            style={`object-fit:${imageFit ?? 'cover'};object-position:left top`}
-          />
-          <figcaption>{imageCaption ?? shotCaption}</figcaption>
-        </>
+      p.image ? (
+        <img
+          src={p.image}
+          alt={`${p.title}: ${p.imageCaption ?? t.shotCaption}`}
+          loading="lazy"
+          decoding="async"
+          style={`object-fit:${p.imageFit ?? 'cover'}`}
+        />
       ) : (
-        <>
-          <div class="shot-empty" aria-hidden="true" />
-          <figcaption>{noShot}</figcaption>
-        </>
+        <div class="shot-empty">{t.noShot}</div>
       )
     }
+    {p.image && <figcaption>{p.imageCaption ?? t.shotCaption}</figcaption>}
   </figure>
-
-  <ul class="project-points">
-    {highlights.map((h) => <li>{h}</li>)}
-  </ul>
-
-  <div class="project-stack">
-    <span class="project-stack-label">{stackLabel}</span>
-    <ul class="chips">
-      {stack.map((s) => <li>{s}</li>)}
-    </ul>
+  <h3>{p.title}</h3>
+  <p class="card-problem">{p.problem}</p>
+  <span class="mono">{p.stack.join(' · ')}</span>
+  <span class="mono">{p.status}</span>
+  <div class="plinks">
+    {p.demo && <a class="demo" href={p.demo} target="_blank" rel="noopener noreferrer">{t.demo}</a>}
+    {
+      p.repo ? (
+        <a href={p.repo} target="_blank" rel="noopener noreferrer">{t.code}</a>
+      ) : (
+        <span class="faint">{t.privateCode}</span>
+      )
+    }
   </div>
-
-  <p class="project-links">
-    {
-      demo ? (
-        <a class="link-go" href={demo} target="_blank" rel="noopener noreferrer">
-          {demoLabel} <span class="arrow" aria-hidden="true">↗</span>
-        </a>
-      ) : (
-        <span class="link-off">{noDemoLabel}</span>
-      )
-    }
-    {
-      repo ? (
-        <a class="link-go" href={repo} target="_blank" rel="noopener noreferrer">
-          {codeLabel} <span class="arrow" aria-hidden="true">↗</span>
-        </a>
-      ) : (
-        <span class="link-off">{privateLabel}</span>
-      )
-    }
-  </p>
-
-  {footnote && <p class="project-footnote">{footnote}</p>}
+  <details class="more">
+    <summary class="more-sum"><span>{t.moreLabel}</span><Plus /></summary>
+    <ul class="points">{p.highlights.map((h) => <li>{h}</li>)}</ul>
+    {p.footnote && <p class="note">{p.footnote}</p>}
+  </details>
 </article>
