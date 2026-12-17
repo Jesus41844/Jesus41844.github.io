@@ -3,7 +3,7 @@ id: vision
 locale: es
 order: 7
 title: Vision
-tagline: Una secretaria personal en Telegram
+tagline: Un secretario personal en Telegram
 problem: >-
   Las entregas de Moodle, los gastos de la quincena, los recordatorios y las
   tareas de cada proyecto vivían en cinco sitios distintos. Anotar algo costaba
@@ -26,6 +26,5 @@ stack:
   - QStash
   - Vitest
 footnote: >-
-  El repositorio es privado y el bot solo responde a mi cuenta de Telegram, por
-  eso no hay enlace al código ni demo pública.
+  El repositorio es privado y el bot solo responde a mi cuenta de Telegram.
 ---

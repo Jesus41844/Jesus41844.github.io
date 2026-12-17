@@ -3,7 +3,7 @@ id: verificador-hackathon
 locale: es
 order: 6
 title: Verificador del Hackathon
-tagline: Un agente que vigila las reglas y no decide solo
+tagline: Un agente que vigila que se sigan las reglas.
 problem: >-
   En un hackatón de 24 horas con doce equipos nadie puede revisar a cada rato
   que todos sigan las reglas y trabajen en el reto que eligieron. Si se revisa
@@ -15,7 +15,6 @@ highlights:
   - Solo avisa. Los casos llegan al organizador por Telegram con botones para autorizar o no, y la decisión la toma una persona.
   - Gemini como modelo principal y OpenRouter de respaldo. Si GitHub o los modelos fallan dos revisiones seguidas, manda una alerta.
   - El contenido de los equipos va delimitado y se le indica al modelo que no obedezca instrucciones escritas ahí.
-  - 63 tests automatizados.
 status: Se usó en el Hackathon-FISC · 63 tests
 stack:
   - Python
@@ -27,7 +26,6 @@ stack:
 image: /projects/verificador-hackathon.jpg
 imageCaption: capturas reales del bot en Telegram, durante el evento
 footnote: >-
-  El repositorio es privado, así que no hay enlace al código ni demo. El agente
-  corrió durante las 24 horas del evento y su trabajo era avisar al organizador
+  El repositorio es privado. El agente corrió durante las 24 horas del evento y su trabajo era avisar al organizador
   por Telegram.
 ---

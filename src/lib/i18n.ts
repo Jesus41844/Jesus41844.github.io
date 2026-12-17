@@ -71,7 +71,7 @@ export const copy: Record<Locale, Copy> = {
     navContact: 'Contacto',
     navLang: 'English',
     heroBadge: 'En busca de una pasantía',
-    heroEyebrow: 'Nueve aplicaciones · una misma pregunta',
+    heroEyebrow: 'Siete aplicaciones · una misma pregunta',
     heroHeadline: 'Software para cuando la realidad no encaja en el papel.',
     heroSub:
       'Cada proyecto aquí nació de un supuesto que resultó falso: que la quincena dura quince días, que un hueco de cinco minutos es tiempo libre, que las tareas de la semana caben en un mensaje. Escribo software que modela la realidad en lugar del calendario ideal.',
@@ -85,7 +85,7 @@ export const copy: Record<Locale, Copy> = {
       'Cuando veinte personas cruzan sus horarios, alguien tiene que señalar la franja que sí funciona. Eso fue lo primero que programé.',
     projectsLabel: 'Proyectos',
     projectsIntro:
-      'Nueve aplicaciones que se usaron de verdad, no ejercicios de clase. Dos se pueden abrir ahora mismo.',
+      'Siete aplicaciones que se usaron de verdad, no ejercicios de clase. Una se puede abrir ahora mismo.',
     demo: 'Abrir la app',
     code: 'Código',
     noDemo: 'Sin demo pública',
@@ -129,7 +129,7 @@ export const copy: Record<Locale, Copy> = {
     navContact: 'Contact',
     navLang: 'Español',
     heroBadge: 'Looking for an internship',
-    heroEyebrow: 'Nine applications · the same question',
+    heroEyebrow: 'Seven applications · the same question',
     heroHeadline: 'Software for when reality does not fit on paper.',
     heroSub:
       'Every project here started from an assumption that turned out to be false: that a pay period lasts fifteen days, that a five-minute gap is free time, that the week’s tasks fit in one message. I write software that models reality instead of the ideal calendar.',
@@ -143,7 +143,7 @@ export const copy: Record<Locale, Copy> = {
       'When twenty people cross their timetables, someone has to point at the slot that actually works. That was the first thing I programmed.',
     projectsLabel: 'Projects',
     projectsIntro:
-      'Nine applications that were actually used, not class exercises. Two of them are live right now.',
+      'Seven applications that were actually used, not class exercises. One of them is live right now.',
     demo: 'Open the app',
     code: 'Code',
     noDemo: 'No public demo',

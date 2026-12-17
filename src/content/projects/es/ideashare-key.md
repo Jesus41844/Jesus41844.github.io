@@ -3,9 +3,9 @@ id: ideashare-key
 locale: es
 order: 8
 title: IdeaShare Key en Linux
-tagline: Proyectar a la pizarra Huawei desde Arch con Wayland
+tagline: Proyectar a la pizarra Huawei desde Arch
 problem: >-
-  La llave USB que proyecta la laptop a las pizarras Huawei IdeaHub solo trae
+  La llave USB que proyecta la laptop a las pizarras Huawei IdeaHub, de la UTP, solo trae
   cliente para Kylin y UOS. En Arch con Wayland la app abría, pero la pizarra
   se quedaba en negro.
 highlights:
@@ -25,6 +25,5 @@ stack:
   - systemd
 repo: https://github.com/Jesus41844/ideashare-key-linux
 footnote: >-
-  Es un paquete de Linux que se usa frente a una pizarra física, por eso no
-  tiene demo web.
+  Es un paquete de Linux que se usa frente a una pizarra física.
 ---
