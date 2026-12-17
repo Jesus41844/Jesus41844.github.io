@@ -2,20 +2,20 @@
 id: apps-ipad
 locale: en
 order: 9
-title: iPad apps
-tagline: Giving work to an iPad nobody updates anymore
+title: iPad-Apps
+tagline: Getting an outdated iPad to work
 problem: >-
-  I needed to use my iPad, but it is an iPad Air 1 stuck on iOS 12: the App
-  Store no longer has versions for it, the Files app cannot see its folders and
-  almost nothing installs. So I built the apps I was missing.
+  I had an iPad, but it is an iPad Air 1 stuck on iOS 12, the App Store no
+  longer has versions for it and almost nothing installs. So I built the
+  missing apps.
 highlights:
-  - "Second Screen: the iPad as an extended touch monitor for the laptop over USB. Windows encodes a virtual monitor to H.264 in hardware, and the app decodes it with VideoToolbox and sends touches back as clicks."
+  - "Second Screen: the iPad as a touch monitor for the laptop over USB."
   - "Reader: opens PDF, EPUB, video, audio, text and Office documents. It reads the iPad's folders directly because it is signed without a sandbox."
-  - "Dashboard: tasks, schedule, habits and commits from the Vision API, works offline and controls the laptop's music."
-  - "TV Remote: controls the TV through a Raspberry Pi, with a touchpad and wallpaper changes over ADB."
-  - "Send: a Windows app in C# to push files to the iPad over USB, with progress and size verification."
+  - "Dashboard: tasks, schedule, habits and commits from the Vision API, working offline and with control of the laptop's music."
+  - "TV Remote: a remote for the TV at home through a Raspberry Pi."
+  - "Send: an app similar to LocalSend to push files to the iPad over USB."
   - All native in Objective-C, built with Theos on WSL and packaged as .deb for the jailbroken iPad.
-status: In use on my iPad · iOS 12
+status: In use
 stack:
   - Objective-C
   - UIKit
@@ -24,6 +24,5 @@ stack:
   - C#
   - Python
 footnote: >-
-  The repositories are private and the apps only run on a jailbroken iPad, so
-  there is no code link or demo.
+  The repositories are private and the apps only run on a jailbroken iPad.
 ---

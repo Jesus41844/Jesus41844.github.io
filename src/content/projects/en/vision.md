@@ -26,6 +26,5 @@ stack:
   - QStash
   - Vitest
 footnote: >-
-  The repository is private and the bot only answers my own Telegram account,
-  so there is no code link or public demo.
+  The repository is private and the bot only answers my own Telegram account.
 ---

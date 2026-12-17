@@ -3,9 +3,9 @@ id: ideashare-key
 locale: en
 order: 8
 title: IdeaShare Key on Linux
-tagline: Casting to a Huawei whiteboard from Arch on Wayland
+tagline: Casting to a Huawei whiteboard from Arch
 problem: >-
-  The USB dongle that casts a laptop to Huawei IdeaHub whiteboards only ships a
+  The USB dongle that casts a laptop to Huawei IdeaHub whiteboards at the UTP only ships a
   client for Kylin and UOS. On Arch with Wayland the app opened, but the
   whiteboard stayed black.
 highlights:
@@ -25,6 +25,5 @@ stack:
   - systemd
 repo: https://github.com/Jesus41844/ideashare-key-linux
 footnote: >-
-  It is a Linux package used in front of a physical whiteboard, so there is no
-  web demo.
+  It is a Linux package used in front of a physical whiteboard.
 ---
