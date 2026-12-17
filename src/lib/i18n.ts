@@ -50,7 +50,7 @@ interface Copy {
 export const copy: Record<Locale, Copy> = {
   es: {
     htmlLang: 'es',
-    name: 'Jesús de Gracia',
+    name: 'Jesus de Gracia',
     role: 'Desarrollador de software',
     location: 'Panamá',
     zone: 'UTC−5',
@@ -92,7 +92,7 @@ export const copy: Record<Locale, Copy> = {
   },
   en: {
     htmlLang: 'en',
-    name: 'Jesús de Gracia',
+    name: 'Jesus de Gracia',
     role: 'Software developer',
     location: 'Panama',
     zone: 'UTC−5',

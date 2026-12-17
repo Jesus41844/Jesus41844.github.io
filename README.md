@@ -1,4 +1,4 @@
-# Portafolio — Jesús de Gracia
+# Portafolio — Jesus de Gracia
 
 Sitio estático con los proyectos y la experiencia. Astro genera HTML y no hay
 framework en el cliente: un script pequeño que marca en la barra lateral la
@@ -115,7 +115,7 @@ las de los proyectos. Las de proyecto son el trabajo; las de evento son
 evidencia, y a ancho completo ocho participaciones son una columna interminable
 de scroll.
 
-Certificaciones **no entra al nav** por decisión de Jesús: el nav queda en seis
+Certificaciones **no entra al nav** por decisión de Jesus: el nav queda en seis
 entradas, que es lo que cabía sin partirse en móvil.
 
 ## La tipografía y el color
