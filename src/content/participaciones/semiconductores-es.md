@@ -16,6 +16,6 @@ kind: Hackatón
 body: >-
   Desarrollé un sistema de entrada a lugares con el microcontrolador del kit
   homogéneo de desarrollo que nos entregaron. El certificado de la UTP nos
-  acredito como "destacada participación": fueron 24 horas continuas, en el desarrollo del
+  acreditó como «destacada participación»: fueron 24 horas continuas, en el desarrollo del
   reto.
 ---
