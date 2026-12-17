@@ -22,7 +22,6 @@ stack:
   - pytest
 image: /projects/horarios.png
 repo: https://github.com/Jesus41844/Horarios_GREB
-demo: https://horarios-greb.vercel.app
 footnote: >-
   The repository and the demo carry the name GREB because it was the first
   group where it was used. The app does not depend on it: every group's data is kept

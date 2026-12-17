@@ -85,7 +85,7 @@ export const copy: Record<Locale, Copy> = {
       'Cuando veinte personas cruzan sus horarios, alguien tiene que señalar la franja que sí funciona. Eso fue lo primero que programé.',
     projectsLabel: 'Proyectos',
     projectsIntro:
-      'Siete aplicaciones que se usaron de verdad, no ejercicios de clase. Una se puede abrir ahora mismo.',
+      'Siete aplicaciones que se usaron de verdad, no ejercicios de clase.',
     demo: 'Abrir la app',
     code: 'Código',
     noDemo: 'Sin demo pública',
@@ -143,7 +143,7 @@ export const copy: Record<Locale, Copy> = {
       'When twenty people cross their timetables, someone has to point at the slot that actually works. That was the first thing I programmed.',
     projectsLabel: 'Projects',
     projectsIntro:
-      'Seven applications that were actually used, not class exercises. One of them is live right now.',
+      'Seven applications that were actually used, not class exercises.',
     demo: 'Open the app',
     code: 'Code',
     noDemo: 'No public demo',
