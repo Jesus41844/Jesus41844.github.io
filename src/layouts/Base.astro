@@ -14,24 +14,6 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL('/og.png', Astro.site);
 
 /** Lista de referencia al pie, en monoespaciada. No es una seccion propia. */
-const STACK = [
-  'TypeScript',
-  'Python',
-  'Next.js',
-  'React',
-  'Flask',
-  'FastAPI',
-  'PostgreSQL',
-  'Prisma',
-  'Drizzle',
-  'SQLAlchemy',
-  'Docker',
-  'Supabase',
-  'Vercel',
-  'GitHub Actions',
-  'vitest',
-  'pytest',
-];
 ---
 
 <!doctype html>
@@ -76,17 +58,10 @@ const STACK = [
 
     <footer>
       <div class="foot-inner">
-        <p class="foot-loc">{t.location} · {t.zone}</p>
-        <p class="foot-tech">
-          <span class="foot-key">{t.techLabel}</span>
-          {STACK.map((s, i) => (
-            <>
-              {i > 0 && <span class="sep" aria-hidden="true">/</span>}
-              <span>{s}</span>
-            </>
-          ))}
+        <p>{t.name} · {t.location} ({t.zone})</p>
+        <p>
+          {t.builtWith} · <a href="https://github.com/Jesus41844/Jesus41844.github.io">{t.sourceLink}</a>
         </p>
-        <p class="foot-note">{t.footerNote}</p>
       </div>
     </footer>
 

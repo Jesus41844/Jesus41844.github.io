@@ -143,31 +143,18 @@ footer {
 .foot-inner {
   display: flex;
   flex-wrap: wrap;
+  justify-content: space-between;
   gap: 0.5rem 1.5rem;
-  align-items: baseline;
 }
 
-/* Sin min-width:0 el bloque de tecnologias se negaba a encogerse y
-   empujaba la pagina a 936px en un viewport de 320. */
-.foot-inner > * {
-  min-width: 0;
-}
-
-/* Sin esto el parrafo es una linea de texto continua y no puede partirse:
-   los spans van pegados, sin espacios entre ellos. */
-.foot-tech {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0 0.5rem;
-}
-
-.foot-key {
+.foot-inner a {
   color: var(--ink-soft);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
-.foot-note {
-  margin-left: auto;
+.foot-inner a:hover {
+  color: var(--azur);
 }
 
 /* ---------- estructura ---------- */

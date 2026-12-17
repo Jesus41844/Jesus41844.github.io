@@ -43,8 +43,8 @@ interface Copy {
   noShot: string;
   contactLabel: string;
   contactBody: string;
-  techLabel: string;
-  footerNote: string;
+  builtWith: string;
+  sourceLink: string;
 }
 
 export const copy: Record<Locale, Copy> = {
@@ -87,8 +87,8 @@ export const copy: Record<Locale, Copy> = {
     contactLabel: 'Hablemos',
     contactBody:
       'Si tu equipo tiene un problema donde el software tiene que entender algo del mundo físico, escríbeme y te cuento cómo lo abordaría.',
-    techLabel: 'Tecnologías',
-    footerNote: 'Astro · MIT',
+    builtWith: 'Hecho con Astro',
+    sourceLink: 'código en GitHub',
   },
   en: {
     htmlLang: 'en',
@@ -129,8 +129,8 @@ export const copy: Record<Locale, Copy> = {
     contactLabel: 'Let’s talk',
     contactBody:
       'If your team has a problem where software has to make sense of something in the physical world, write to me and I will tell you how I would approach it.',
-    techLabel: 'Technologies',
-    footerNote: 'Astro · MIT',
+    builtWith: 'Built with Astro',
+    sourceLink: 'source on GitHub',
   },
 };
 
