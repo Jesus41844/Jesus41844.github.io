@@ -25,7 +25,7 @@ stack:
   - udev
   - systemd
 image: /projects/ideashare-key.svg
-imageCaption: el recorrido de la imagen, de Wayland a la pizarra
+imageCaption: Recorrido de Wayland a la pizarra
 repo: https://github.com/Jesus41844/ideashare-key-linux
 footnote: >-
   Es un paquete de Linux que se usa frente a una pizarra física.

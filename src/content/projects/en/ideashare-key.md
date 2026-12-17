@@ -25,7 +25,7 @@ stack:
   - udev
   - systemd
 image: /projects/ideashare-key-en.svg
-imageCaption: how the picture travels, from Wayland to the whiteboard
+imageCaption: Path from Wayland to the whiteboard
 repo: https://github.com/Jesus41844/ideashare-key-linux
 footnote: >-
   It is a Linux package used in front of a physical whiteboard.

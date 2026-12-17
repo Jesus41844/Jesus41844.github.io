@@ -25,7 +25,6 @@ stack:
   - GitHub API
   - pytest
 image: /projects/verificador-hackathon.jpg
-imageCaption: real screenshots of the bot on Telegram, during the event
 footnote: >-
   The repository is private. The agent ran for the full 24 hours of the event, and its job was to alert the
   organizer on Telegram.

@@ -27,7 +27,7 @@ stack:
   - QStash
   - Vitest
 image: /projects/vision.png
-imageCaption: Vision's private website, with tasks and pay-period figures blurred
+imageCaption: Private website
 footnote: >-
   The repository is private and the bot only answers my own Telegram account.
 ---

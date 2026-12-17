@@ -29,7 +29,7 @@ const t = copy[locale];
         <div class="shot-empty">{t.noShot}</div>
       )
     }
-    {p.image && <figcaption>{p.imageCaption ?? t.shotCaption}</figcaption>}
+    {p.image && p.imageCaption && <figcaption>{p.imageCaption}</figcaption>}
   </figure>
   <h3>{p.title}</h3>
   <p class="card-problem">{p.problem}</p>
