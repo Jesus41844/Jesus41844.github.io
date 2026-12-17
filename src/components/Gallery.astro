@@ -27,5 +27,5 @@ const { images, label, fallback, caption } = Astro.props;
       </figure>
     ))
   }
-  {images.length > 1 && caption && <p class="shots-cap">{caption}</p>}
 </div>
+{images.length > 1 && caption && <p class="shots-cap">{caption}</p>}

@@ -45,7 +45,9 @@ const alt = otherLocale[locale];
   // Sin JS los enlaces siguen saltando a su sección; esto solo marca la activa.
   const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('.nav a'));
   const sections = links.map((a) => document.getElementById(a.hash.slice(1))!);
-  let lockUntil = 0;
+  // Sección elegida con clic: manda hasta que la persona desplace la página por su cuenta.
+  // Un tiempo fijo no basta: las fotos que cargan tarde mueven la página y la soltaban antes.
+  let held = -1;
   let raf = 0;
 
   const show = (i: number) =>
@@ -55,7 +57,7 @@ const alt = otherLocale[locale];
 
   const update = () => {
     raf = 0;
-    if (Date.now() < lockUntil) return;
+    if (held >= 0) return show(held);
     // La línea va cerca del borde superior: con 35 % una sección corta cedía a la siguiente.
     const line = Math.min(160, innerHeight * 0.3);
     let active = 0;
@@ -71,9 +73,13 @@ const alt = otherLocale[locale];
 
   addEventListener('scroll', tick, { passive: true });
   addEventListener('resize', tick);
+  const release = () => {
+    held = -1;
+  };
+  ['wheel', 'touchstart', 'keydown'].forEach((e) => addEventListener(e, release, { passive: true }));
   links.forEach((a, i) =>
     a.addEventListener('click', () => {
-      lockUntil = Date.now() + 600;
+      held = i;
       show(i);
     }),
   );

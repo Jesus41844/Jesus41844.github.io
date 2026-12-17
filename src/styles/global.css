@@ -186,7 +186,7 @@ footer {
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 88px;
+  gap: 64px;
 }
 
 .sec {
@@ -230,7 +230,8 @@ summary:focus-visible {
   outline-offset: 2px;
 }
 
-details {
+details,
+.erow--flat {
   border-top: 1px solid var(--rule);
 }
 
@@ -543,7 +544,7 @@ details[open] > summary .chev {
 
 .prow {
   display: grid;
-  grid-template-columns: 10px minmax(150px, 1fr) minmax(0, 2fr) minmax(120px, 0.9fr);
+  grid-template-columns: 10px minmax(150px, 1fr) minmax(0, 2fr) auto;
   gap: 20px;
   align-items: baseline;
   padding: 16px 12px;
@@ -572,6 +573,7 @@ details[open] > summary .chev {
   justify-content: space-between;
   align-items: center;
   gap: 12px;
+  white-space: nowrap;
   font-family: var(--mono);
   font-size: 12px;
   color: var(--ink-faint);
@@ -679,7 +681,6 @@ details[open] > summary .chev {
 }
 
 .shots-cap {
-  grid-column: 1 / -1;
   margin: 0;
 }
 
@@ -701,8 +702,8 @@ details[open] > summary .chev {
 .about p.about-lead {
   font-family: var(--cond);
   font-weight: 500;
-  font-size: 23px;
-  line-height: 1.3;
+  font-size: 19px;
+  line-height: 1.35;
   color: var(--ink);
 }
 
@@ -768,6 +769,17 @@ details[open] > summary .chev {
   .ebody,
   .dbody {
     padding: 0 12px 20px;
+  }
+  .shots:not(.shots--one) {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: 10px;
+    padding-bottom: 4px;
+  }
+  .shots:not(.shots--one) figure {
+    flex: 0 0 78%;
+    scroll-snap-align: start;
   }
   .deskonly {
     display: none !important;

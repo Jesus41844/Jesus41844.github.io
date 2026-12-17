@@ -40,6 +40,7 @@ const nav = [
   { id: 'laboral', label: t.navWork },
   { id: 'participaciones', label: t.navPart },
   { id: 'certificaciones', label: t.navCert },
+  { id: 'sobre-mi', label: t.aboutLabel },
   { id: 'contacto', label: t.navContact },
 ];
 const color = (id: string) => projectColor[id] as ColorName;
@@ -102,9 +103,14 @@ const color = (id: string) => projectColor[id] as ColorName;
       <h2>{t.certLabel}</h2>
       <div>
         {certs.map((c) => (
-          <Row period={c.date} title={c.name} sub={c.issuer}>
-            <span class="mono">{[c.kind, c.hours, c.credential].filter(Boolean).join(' · ')}</span>
-          </Row>
+          <div class="erow erow--flat">
+            <span class="edate">{c.date}</span>
+            <span class="etext">
+              <span class="etitle">{c.name}</span>
+              <span class="esub">{c.issuer}</span>
+              <span class="mono">{[c.kind, c.hours, c.credential].filter(Boolean).join(' · ')}</span>
+            </span>
+          </div>
         ))}
       </div>
     </section>
